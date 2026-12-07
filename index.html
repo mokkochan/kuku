@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>九九トレ</title>
+<meta name="theme-color" content="#ffe3ee">
+<meta name="apple-mobile-web-app-title" content="九九トレ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="home" class="screen">
+    <header class="hero">
+      <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">♡</span><span class="spark s4">✦</span>
+      <div class="logo"><span class="k">九九</span><span class="t"><span>トレ</span></span></div>
+    </header>
+    <h2>① だんを えらぶ</h2>
+    <div id="dans" class="row"></div>
+    <h2>② じゅんばんを えらぶ</h2>
+    <div id="orders" class="row"></div>
+    <h2>③ モード</h2>
+    <div class="row">
+      <button class="big" data-start="recite">よみあげ</button>
+      <button class="big" data-start="practice">れんしゅう</button>
+      <button class="big alt" data-start="test">テスト</button>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="big review" data-start="review">ふくしゅう<span class="badge" id="reviewCount"></span></button></div>
+    <div class="row" style="margin-top:22px"><button id="toStamps">🌸 スタンプひょう</button></div>
+    <div class="row" style="margin-top:14px"><button id="optSound" class="small ghost"></button><button id="optAuto" class="small ghost"></button></div>
+  </section>
+
+  <section id="quiz" class="screen hidden">
+    <div class="top">
+      <button id="quit" class="small">← もどる</button>
+      <div id="info"></div>
+      <div id="timer"></div>
+    </div>
+    <div id="progress"></div>
+    <div id="question"></div>
+    <div id="answer">&nbsp;</div>
+    <div id="feedback"></div>
+    <div id="pad"></div>
+  </section>
+
+  <section id="recite" class="screen hidden">
+    <div class="top"><button id="rquit" class="small">← もどる</button><div id="rinfo"></div></div>
+    <div class="row rtabs" id="rorders"><button data-rorder="up">のぼり</button><button data-rorder="down">くだり</button><button data-rorder="random">ランダム</button></div>
+    <div class="row rtabs" id="rmodes"><button data-rmode="0">ぜんぶ みえる</button><button data-rmode="1">こたえ かくす</button><button data-rmode="2">ぜんぶ かくす</button></div>
+    <div id="rhint"></div>
+    <div id="rlist"></div>
+    <div class="row"><button id="rrand">🎲 とちゅうから</button><button class="big" id="ryonda">よんだ！</button></div>
+    <div id="rcount"></div>
+  </section>
+
+  <section id="stamps" class="screen hidden">
+    <h1>スタンプひょう 🌸</h1>
+    <p id="stampSummary"></p>
+    <div id="stampTable"></div>
+    <h2>にがてな もんだい</h2>
+    <div id="weakList"></div>
+    <h2>やった日 🌸</h2>
+    <div id="calendar"></div>
+    <div class="row"><button class="big alt" id="stampBack">ホームへ</button></div>
+    <div class="row" style="margin-top:28px"><button id="resetOpen" class="small ghost">きろくを けす（おとなのひと）</button></div>
+    <div id="resetBox" class="hidden">
+      <p>ほんとうに ぜんぶ けしますか？<br>もとには もどせません。<br>おとなの かくにん：<b id="resetQ"></b> ＝ <input id="resetA" inputmode="numeric" size="4"></p>
+      <div class="row"><button id="resetGo" class="small">けす</button><button id="resetCancel" class="small">やめる</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="screen hidden">
+    <h1 id="resultTitle"></h1>
+    <p id="resultBody"></p>
+    <div id="picker" class="hidden">
+      <h2>スタンプを えらんで はろう ♡</h2>
+      <div id="pvPreview"></div>
+      <div class="row" id="pvShapes"></div>
+      <div class="row" id="pvColors"></div>
+      <div class="row"><button class="big" id="pvOk">はる！</button></div>
+    </div>
+    <div class="row">
+      <button class="big" id="retry">もういちど</button>
+      <button class="big alt" id="toHome">ホームへ</button>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
